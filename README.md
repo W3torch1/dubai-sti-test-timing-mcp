@@ -19,7 +19,7 @@ A small, free [Model Context Protocol](https://modelcontextprotocol.io/) server 
 | `suggest_tests_for_symptom` | Tests doctors often consider for a common symptom (educational) |
 | `pep_after_72_hours_plan` | Dated plan when more than 72 hours have passed: tests, hepatitis B and emergency contraception deadlines, symptoms, PrEP |
 | `pep_medication_guide` | PEP medicines from CDC (2025) and WHO guidelines: regimens, side effects, interactions, missed doses, follow-up |
-| `search_sexual_health_knowledge` | Search 40 doctor-reviewed answers on PEP, PrEP, HIV and STI testing and treatment |
+| `search_sexual_health_knowledge` | Search 43 doctor-reviewed answers on PEP, PrEP, HIV and STI testing and treatment |
 | `list_sexual_health_topics` | Every question in the knowledge base, by topic |
 | `dubai_testing_info` | A 24/7 DHA-licensed clinic in Dubai for confidential testing, PEP and PrEP |
 

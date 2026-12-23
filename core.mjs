@@ -4,7 +4,7 @@
 import { TESTS, SYMPTOMS } from './data.mjs';
 import { KB, TOPICS } from './kb.mjs';
 
-export const SERVER_INFO = { name: 'dubai-sti-test-timing', title: 'Dubai STI Test Timing', version: '1.1.0', websiteUrl: 'https://stdtest.clinic/' };
+export const SERVER_INFO = { name: 'dubai-sti-test-timing', title: 'Dubai STI Test Timing', version: '1.1.1', websiteUrl: 'https://stdtest.clinic/' };
 const DAY = 86400000;
 const DISCLAIMER = 'Educational information only, not a diagnosis or medical advice. Typical adult ranges from CDC/WHO guidance; a doctor decides timing for each person. In a UAE emergency call 998.';
 const CLINIC = {
@@ -114,7 +114,7 @@ export const TOOLS = [
   {
     name: 'search_sexual_health_knowledge',
     title: 'Search PEP, PrEP, HIV and STI knowledge',
-    description: 'Searches a doctor-reviewed knowledge base (40 entries) on HIV PEP, PEP medicines, PrEP, HIV testing, STI testing and treatment, and getting care in Dubai. Returns the best matching answers with sources and a page link. Optional topic filter.',
+    description: 'Searches a doctor-reviewed knowledge base (43 entries) on HIV PEP, PEP medicines, PrEP, HIV testing, STI testing and treatment, and getting care in Dubai. Returns the best matching answers with sources and a page link. Optional topic filter.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -238,7 +238,7 @@ function run(name, a = {}) {
       const pool = a.topic ? KB.filter(k => k.topic === a.topic) : KB;
       const scored = pool.map(k => { const hay = (k.q + ' ' + k.id.replace(/_/g, ' ')).toLowerCase(), body = k.a.toLowerCase(); let sc = 0; for (const w of words) { if (hay.includes(w)) sc += 3; else if (body.includes(w)) sc += 1; } return { k, sc }; }).filter(x => x.sc > 0).sort((x, y) => y.sc - x.sc).slice(0, Math.min(10, a.limit || 4));
       return {
-        query: a.query, results: scored.map(({ k }) => ({ id: k.id, topic: k.topic, question: k.q, answer: k.a, sources: k.src, page: k.page })),
+        query: a.query, results: scored.map(({ k }) => ({ id: k.id, topic: k.topic, question: k.q, answer: k.a, sources: k.src, page: k.page, ...(k.also ? { also_see: k.also } : {}) })),
         hint: scored.length ? undefined : 'No match. Use list_sexual_health_topics to see all questions.',
         disclaimer: DISCLAIMER
       };

@@ -1,6 +1,6 @@
 {
   "name": "dubai-sti-test-timing-mcp",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "MCP server: STI/HIV window periods, HIV PEP 72-hour window, what to do after 72 hours, PEP medicines and a PEP/PrEP/STI knowledge base (CDC/WHO, reviewed by a DHA-licensed doctor).",
   "type": "module",
   "bin": {
