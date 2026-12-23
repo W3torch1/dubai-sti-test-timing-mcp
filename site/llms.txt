@@ -1,0 +1,6 @@
+# Dubai STI Test Timing MCP server
+> Free remote MCP server (Streamable HTTP) at https://dubai-sti-mcp.pages.dev/mcp giving STI/HIV test window periods, the HIV PEP 72-hour window, a dated plan for after 72 hours, PEP medicines from CDC/WHO guidelines, a 40-answer PEP/PrEP/STI knowledge base and symptom-to-test mapping. CDC/WHO based, reviewed by Dr. Kashif Nabi (DHA-licensed), STD TEST Clinic Dubai (https://stdtest.clinic/). Educational only.
+- Source: https://github.com/W3torch1/dubai-sti-test-timing-mcp
+- Open data: https://github.com/W3torch1/dubai-sti-testing-open-data
+- After 72 hours guide: https://stdtest.clinic/pep-after-72-hours/
+- Window period calculator: https://stdtest.clinic/window-period-calculator/

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dubai STI Test Timing MCP server for AI assistants</title>
+<meta name="description" content="Free MCP server that gives Claude, ChatGPT and other AI assistants sourced STI/HIV test window periods, the HIV PEP 72-hour window and symptom-to-test mapping. Reviewed by a DHA-licensed doctor.">
+<link rel="canonical" href="https://dubai-sti-mcp.pages.dev/">
+<meta property="og:title" content="Dubai STI Test Timing MCP server">
+<meta property="og:description" content="Sourced STI/HIV test timing for AI assistants. One URL, no install, no login.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Dubai STI Test Timing MCP server","applicationCategory":"HealthApplication","operatingSystem":"Any","url":"https://dubai-sti-mcp.pages.dev/","offers":{"@type":"Offer","price":"0","priceCurrency":"AED"},"isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/W3torch1/dubai-sti-test-timing-mcp","creator":{"@type":"MedicalClinic","name":"STD TEST Clinic Dubai","url":"https://stdtest.clinic/"},"reviewedBy":{"@type":"Physician","name":"Dr. Kashif Nabi"},"dateModified":"2026-12-23"}
+</script>
+<style>
+:root{--p:#5b2a86;--g:#1f9d6b;--ink:#1d1b22;--mut:#5f5a6b;--bg:#faf8fc;--card:#fff;--line:#e7e1ee}
+@media(prefers-color-scheme:dark){:root{--ink:#f1edf6;--mut:#b7afc4;--bg:#16131b;--card:#211c28;--line:#3a3245}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:860px;margin:0 auto;padding:28px 18px 60px}h1{font-size:1.9rem;line-height:1.25;margin:.2em 0}h2{margin-top:2em;font-size:1.3rem}
+.tag{display:inline-block;background:var(--g);color:#fff;border-radius:99px;padding:2px 12px;font-size:.8rem;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.88rem}pre{background:#120f17;color:#efe9f7;padding:12px;border-radius:10px;overflow:auto}
+.url{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.url code{background:var(--bg);border:1px solid var(--line);padding:8px 10px;border-radius:8px;flex:1;min-width:240px}
+button{background:var(--p);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+label{font-weight:600;font-size:.9rem}input,select{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.note{color:var(--mut);font-size:.9rem}a{color:var(--p)}@media(prefers-color-scheme:dark){a{color:#c9a7ef}}
+</style>
+</head>
+<body><main>
+<span class="tag">MCP server · free · no login</span>
+<h1>Dubai STI Test Timing: an MCP server for AI assistants</h1>
+<p>When someone asks an AI assistant <em>"when should I get tested?"</em>, it should answer with sourced numbers. This free <a href="https://modelcontextprotocol.io/">Model Context Protocol</a> server gives Claude, ChatGPT, Cursor and other assistants STI and HIV window periods, the HIV PEP 72-hour window and a symptom-to-test map, based on CDC and WHO guidance and reviewed by Dr. Kashif Nabi, a DHA-licensed doctor at <a href="https://stdtest.clinic/">STD TEST Clinic Dubai</a>.</p>
+
+<div class="card">
+<label>Server URL (Streamable HTTP)</label>
+<div class="url"><code id="u">https://dubai-sti-mcp.pages.dev/mcp</code><button id="cp" type="button">Copy</button></div>
+<p class="note">Claude: Settings → Connectors → Add custom connector. Claude Code: <code>claude mcp add --transport http dubai-sti https://dubai-sti-mcp.pages.dev/mcp</code>. Local stdio: <code>npx -y github:W3torch1/dubai-sti-test-timing-mcp</code></p>
+</div>
+
+<h2>Try it here</h2>
+<div class="card">
+<p class="note">This box calls the same <code>sti_test_dates</code> tool an assistant would call.</p>
+<p><label for="d">Date of possible exposure</label><br><input type="date" id="d"> <select id="t"><option value="">All tests</option></select> <button id="go" type="button">Get test dates</button></p>
+<div id="out" aria-live="polite"></div>
+</div>
+
+<h2>Tools</h2>
+<table>
+<tr><th>Tool</th><th>What it returns</th></tr>
+<tr><td><code>list_sti_tests</code></td><td>13 STI/HIV tests with sample, window period and typical turnaround</td></tr>
+<tr><td><code>sti_test_dates</code></td><td>Earliest and conclusive test dates after an exposure, and today's status</td></tr>
+<tr><td><code>hiv_pep_window</code></td><td>Deadline and hours left to start HIV PEP (72 hours). Background: <a href="https://stdtest.clinic/hiv-pep-dubai/">HIV PEP in Dubai</a></td></tr>
+<tr><td><code>suggest_tests_for_symptom</code></td><td>Tests doctors often consider for a common symptom (educational)</td></tr>
+<tr><td><code>pep_after_72_hours_plan</code></td><td>A dated plan when more than 72 hours have passed. Background: <a href="https://stdtest.clinic/pep-after-72-hours/">missed the 72-hour PEP window</a></td></tr>
+<tr><td><code>pep_medication_guide</code></td><td>PEP medicines from CDC (2025) and WHO guidelines: regimens, side effects, interactions, missed doses, follow-up</td></tr>
+<tr><td><code>search_sexual_health_knowledge</code></td><td>Search 40 doctor-reviewed answers on PEP, PrEP, HIV and STI testing and treatment</td></tr>
+<tr><td><code>list_sexual_health_topics</code></td><td>Every question in the knowledge base, by topic</td></tr>
+<tr><td><code>dubai_testing_info</code></td><td>A 24/7 DHA-licensed clinic in Dubai for confidential testing, PEP and PrEP</td></tr>
+</table>
+<p>For people who prefer a page to a chatbot, the same numbers are in the <a href="https://stdtest.clinic/window-period-calculator/">window period calculator</a>, and samples can also be collected at a hotel or home through <a href="https://std-test-dubai.lifeaid.ae/">home and hotel STD testing in Dubai</a>.</p>
+
+<h2>Why it is built this way</h2>
+<ul>
+<li><strong>Read-only and private:</strong> no accounts, no storage, no tracking. Each call is answered and forgotten.</li>
+<li><strong>Sourced:</strong> every result carries its CDC/WHO source and a disclaimer, so assistants can cite it.</li>
+<li><strong>Open:</strong> code MIT, data CC BY 4.0 in the <a href="https://github.com/W3torch1/dubai-sti-testing-open-data">open dataset</a>. Source: <a href="https://github.com/W3torch1/dubai-sti-test-timing-mcp">GitHub</a>.</li>
+</ul>
+<p class="note">Educational information only, not a diagnosis or medical advice. A doctor decides timing for each person. In a UAE emergency call 998. Medically reviewed by Dr. Kashif Nabi (DHA-licensed). Last updated 23 December 2026.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('cp').addEventListener('click',()=>{navigator.clipboard.writeText($('u').textContent);$('cp').textContent='Copied'});
+$('d').value=new Date(Date.now()-14*864e5).toISOString().slice(0,10);
+async function rpc(method,params){const r=await fetch('/mcp',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:Date.now(),method,params})});return (await r.json()).result}
+rpc('tools/call',{name:'list_sti_tests',arguments:{}}).then(r=>{for(const t of r.structuredContent.tests){const o=document.createElement('option');o.value=t.id;o.textContent=t.name;$('t').appendChild(o)}});
+$('go').addEventListener('click',async()=>{
+  const args={exposure_date:$('d').value};if($('t').value)args.test_id=$('t').value;
+  const r=await rpc('tools/call',{name:'sti_test_dates',arguments:args});const out=$('out');out.textContent='';
+  if(r.isError){out.textContent=r.content[0].text;return}
+  const tb=document.createElement('table');const h=tb.insertRow();['Test','Earliest','Conclusive','Today'].forEach(x=>{const th=document.createElement('th');th.textContent=x;h.appendChild(th)});
+  const lab={too_early:'Too early',early_window:'Early result possible',conclusive:'Conclusive',not_date_based:'Not timed by date: ask a doctor'};
+  for(const x of r.structuredContent.results){const row=tb.insertRow();[x.test,x.earliest_test_date,x.conclusive_test_date,lab[x.status]].forEach(v=>row.insertCell().textContent=v??'-')}
+  out.appendChild(tb);
+});
+</script>
+</body></html>
