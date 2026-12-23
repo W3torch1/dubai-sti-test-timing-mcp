@@ -1,15 +1,40 @@
 {
   "name": "dubai-sti-test-timing-mcp",
-  "version": "1.0.0",
-  "description": "MCP server: STI/HIV test window periods, HIV PEP 72-hour window and symptom-to-test mapping (CDC/WHO, reviewed by a DHA-licensed doctor).",
+  "version": "1.1.0",
+  "description": "MCP server: STI/HIV window periods, HIV PEP 72-hour window, what to do after 72 hours, PEP medicines and a PEP/PrEP/STI knowledge base (CDC/WHO, reviewed by a DHA-licensed doctor).",
   "type": "module",
-  "bin": { "dubai-sti-test-timing-mcp": "stdio.mjs" },
+  "bin": {
+    "dubai-sti-test-timing-mcp": "stdio.mjs"
+  },
   "main": "core.mjs",
-  "files": ["core.mjs", "data.mjs", "stdio.mjs", "worker.mjs", "README.md", "LICENSE"],
-  "keywords": ["mcp", "model-context-protocol", "mcp-server", "health", "sexual-health", "hiv", "sti", "window-period", "pep", "dubai"],
+  "files": [
+    "core.mjs",
+    "data.mjs",
+    "stdio.mjs",
+    "worker.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "health",
+    "sexual-health",
+    "hiv",
+    "sti",
+    "window-period",
+    "pep",
+    "dubai"
+  ],
   "author": "STD TEST Clinic Dubai (https://stdtest.clinic/)",
   "homepage": "https://dubai-sti-mcp.pages.dev/",
-  "repository": { "type": "git", "url": "https://github.com/W3torch1/dubai-sti-test-timing-mcp.git" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/W3torch1/dubai-sti-test-timing-mcp.git"
+  },
   "license": "MIT",
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }
