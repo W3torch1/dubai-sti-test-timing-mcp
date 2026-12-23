@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.W3torch1/dubai-sti-test-timing",
+  "title": "Dubai STI Test Timing",
+  "description": "STI/HIV test window periods, HIV PEP 72-hour window and symptom-to-test mapping. Educational, CDC/WHO based.",
+  "version": "1.0.0",
+  "websiteUrl": "https://dubai-sti-mcp.pages.dev/",
+  "repository": { "url": "https://github.com/W3torch1/dubai-sti-test-timing-mcp", "source": "github" },
+  "remotes": [ { "type": "streamable-http", "url": "https://dubai-sti-mcp.pages.dev/mcp" } ]
+}
