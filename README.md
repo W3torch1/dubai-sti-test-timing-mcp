@@ -54,3 +54,10 @@ claude mcp add --transport http dubai-sti https://dubai-sti-mcp.pages.dev/mcp
 ## License
 
 Code MIT. Data CC BY 4.0 (credit: STD TEST Clinic Dubai, stdtest.clinic).
+
+---
+
+## About STD TEST Clinic Dubai
+
+Made by **STD TEST Clinic Dubai**, a DHA-licensed clinic (facility licence 1144581).
+Office 304, Diamond Business Center 2 (DBC2), Umm Suqeim Road, Al Barsha South 3, Dubai, UAE · +971 50 258 6373 · https://stdtest.clinic/
