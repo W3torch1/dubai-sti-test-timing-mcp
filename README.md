@@ -1,4 +1,6 @@
 # Dubai STI Test Timing: MCP server
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-w3torch1-dubai-sti-test-timing-mcp-605d025f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-w3torch1-dubai-sti-test-timing-mcp-605d025f)
+
 
 A small, free [Model Context Protocol](https://modelcontextprotocol.io/) server that lets AI assistants (Claude, ChatGPT, Cursor and others) answer **"when should I test?"** questions with sourced numbers instead of guesses.
 
